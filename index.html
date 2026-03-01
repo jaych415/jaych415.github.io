@@ -8,42 +8,94 @@
   <meta name="keywords" content="Jayesh Chaudhary, UC Merced, computer science, web development, student, machine learning, resume, github, linkedin">
   <meta name="author" content="Jayesh Chaudhary" />
   <link rel="icon" href="apple-touch-icon.png" type="image/x-icon" />
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <!-- NAVBAR -->
   <nav class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="research.html" class="nav-link">Research</a>
+      <a href="index.html" class="nav-link"><i class="fas fa-home" style="margin-right: 6px;"></i>Home</a>
+      <a href="research.html" class="nav-link"><i class="fas fa-flask"></i> Research</a>
     </div>
   </nav>
 
   <header>
     <h1>Jayesh Chaudhary</h1>
-    <p>Computer Science Student • Aspiring Developer</p>
+    <p>CS @ UC Merced · builder & researcher</p>
   </header>
 
-  <section class="about">
-    <h2>About Me</h2>
-    <p>
-      Hi! I'm Jayesh, a computer science student at <strong>UC Merced</strong> with a passion for web development, machine learning, and solving real-world problems through code. I love building creative, useful tools and learning new tech.
-    </p>
-  </section>
+  <div class="wrapper">
+    <section class="about">
+      <h2><i class="fas fa-user-astronaut"></i> About me</h2>
+      <p>
+        I'm a computer science student at <strong>UC Merced</strong> with a curiosity for systems that learn and interfaces that feel natural. I enjoy crafting web experiments, diving into ML papers, and turning ideas into clean code. 
+        <br> <br> 
+        Currently exploring the intersection of vision & language, and building tools that make tech a bit more human.
+      </p>
+    </section>
 
-  <section class="contact">
-    <h2>Contact & Links</h2>
-    <ul>
-      <li>Email: <a href="mailto:jchaudhary@ucmerced.edu">jchaudhary@ucmerced.edu</a></li>
-      <li>GitHub: <a href="https://github.com/jaych415" target="_blank">My GitHub</a></li>
-      <li>LinkedIn: <a href="https://www.linkedin.com/in/jayeshch/" target="_blank">LinkedIn</a></li>
-      <li>Resume: <a href="Jayesh_Chaudhary_Resume.pdf" download target="_blank">Download My Resume</a></li>
-    </ul>
-  </section>
+    <!-- EDUCATION SECTION -->
+    <section class="education">
+      <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+
+      <!-- BS Entry -->
+      <div class="edu-item">
+        <div class="edu-logo" style="background: transparent; box-shadow: none; padding: 0; width: auto; height: auto;">
+          <img src="ucmerced-logo.png" alt="UC Merced" style="width: 50px; height: 50px; object-fit: contain; display: block;">
+        </div>
+        <div class="edu-details">
+          <div class="edu-header">
+            <h3>University of California, Merced (UCM)</h3>
+            <span class="edu-date">2023 - Present</span>
+          </div>
+          <p class="edu-degree">B.S. in Computer Science and Engineering</p>
+          <p class="edu-courses"><strong>Relevant Coursework:</strong> Data Structures, Algorithms, Machine Learning, Database Systems, Web Development</p>
+        </div>
+      </div>
+    </section> <!-- ← This closing tag was missing! -->
+
+    <section class="contact">
+      <h2><i class="fas fa-paper-plane"></i> connect</h2>
+      <ul>
+        <li><i class="fas fa-envelope"></i> <a href="mailto:jchaudhary@ucmerced.edu">jchaudhary@ucmerced.edu</a></li>
+        <li><i class="fab fa-github"></i> <a href="https://github.com/jaych415" target="_blank">jaych415</a></li>
+        <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/jayeshch/" target="_blank">jayesh chaudhary</a></li>
+  <!--  <li><i class="fas fa-file-pdf"></i> <a href="Jayesh_Chaudhary_Resume.pdf" download class="download-badge"><span>resume</span> <i class="fas fa-download"></i></a></li> -->
+      </ul>
+    </section>
+
+    <section style="background: rgba(245, 245, 255, 0.5); padding: 1.2rem 2rem;">
+      <p style="display: flex; align-items: center; gap: 12px; margin:0; font-size:1rem;">
+        <i class="fas fa-terminal" style="color: #2b5f9e;"></i> 
+        <span>currently: building a research-oriented web toolbox + exploring 3D visualization</span>
+      </p>
+    </section>
+  </div>
 
   <footer>
     <p>© 2025 Jayesh Chaudhary</p>
   </footer>
+
+  <script>
+    (function setActiveNav() {
+      const path = window.location.pathname.split('/').pop() || 'index.html';
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === path) {
+          link.style.background = 'rgba(30, 70, 120, 0.15)';
+          link.style.fontWeight = '600';
+        } else {
+          link.style.background = 'transparent';
+          link.style.fontWeight = '500';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
-
